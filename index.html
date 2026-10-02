@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Desafio Bíblia 365 — Edição 2027</title>
+<meta name="description" content="Trilhas de leitura bíblica semanais — Desafio Bíblia 365, Edição 2027.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{--gold:#B8922A;--gold-lt:#E8CFA0;--navy:#1A2540;--navy-lt:#2A3860;--brown:#2B1A0A;--brown-mid:#6B4B28;--brown-lt:#A07850;--cream:#FAF6EE;--parchment:#F2EAD8;--ink:#1C1108;--white:#FFFFFF;--border-gold:rgba(184,146,42,0.22);--border-soft:rgba(107,75,40,0.12);}
+body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--ink);}
+a{text-decoration:none;color:inherit;}
+
+.hero{position:relative;background:#080c18;padding:3rem 1.5rem 2.5rem;text-align:center;overflow:hidden;}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(184,146,42,.16) 0%,transparent 65%);pointer-events:none;}
+.hero-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:.7rem;margin-bottom:1.5rem;}
+.hero-logo{height:58px;width:auto;filter:drop-shadow(0 0 10px rgba(184,146,42,.35)) drop-shadow(0 2px 8px rgba(0,0,0,.5));}
+.hero-central{position:relative;z-index:1;height:120px;width:120px;object-fit:cover;border-radius:50%;margin:0 auto 1.1rem;display:block;border:2px solid rgba(184,146,42,.4);box-shadow:0 0 30px rgba(255,210,80,.3),0 4px 20px rgba(0,0,0,.6);}
+.hero-tag{position:relative;z-index:1;display:inline-block;background:rgba(184,146,42,.12);border:1px solid rgba(184,146,42,.35);border-radius:2rem;padding:.3rem .95rem;margin-bottom:.9rem;font-size:.62rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-lt);}
+.hero-title{position:relative;z-index:1;font-family:'Bebas Neue',sans-serif;font-size:clamp(2.2rem,9vw,3.4rem);letter-spacing:.04em;color:#fff;line-height:1;margin-bottom:.4rem;}
+.hero-title em{color:var(--gold-lt);font-style:normal;}
+.hero-subtitle{position:relative;z-index:1;font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-style:italic;color:rgba(255,255,255,.55);max-width:420px;margin:0 auto;}
+
+.trilhas{max-width:720px;margin:0 auto;padding:2.2rem 1.4rem 4rem;}
+.trilhas-label{font-size:.62rem;font-weight:600;letter-spacing:.35em;text-transform:uppercase;color:var(--brown-lt);text-align:center;margin-bottom:1.4rem;}
+.trilha-grid{display:flex;flex-direction:column;gap:.9rem;}
+
+.trilha-card{display:flex;gap:1rem;align-items:center;background:var(--white);border:1px solid var(--border-gold);border-radius:12px;padding:1rem 1.2rem;transition:all .15s;}
+.trilha-card:hover,.trilha-card:active{background:var(--parchment);border-color:var(--gold);}
+.tc-num{flex-shrink:0;width:48px;height:48px;border-radius:50%;background:var(--brown);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:.04em;color:var(--gold-lt);}
+.tc-body{flex:1;min-width:0;}
+.tc-date{font-size:.62rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:.15rem;}
+.tc-title{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;color:var(--brown);line-height:1.25;}
+.tc-subtitle{font-size:.8rem;color:var(--brown-mid);font-weight:300;margin-top:.15rem;}
+.tc-arrow{flex-shrink:0;font-size:1.1rem;color:var(--gold);}
+
+.footer{text-align:center;padding:0 1.4rem 3rem;font-size:.75rem;color:var(--brown-lt);}
+
+@media(min-width:600px){
+  .trilha-grid{display:grid;grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-top">
+    <img class="hero-logo" src="assets/logo-atelie.jpg" alt="Ateliê da Mente">
+  </div>
+  <img class="hero-central" src="assets/logo-central.webp" alt="Desafio Bíblia 365">
+  <div class="hero-tag">📖 Edição 2027</div>
+  <h1 class="hero-title">DESAFIO<br>BÍBLIA <em>365</em></h1>
+  <p class="hero-subtitle">Uma trilha de leitura por semana. Clique na trilha da semana para começar.</p>
+</header>
+
+<main class="trilhas">
+  <div class="trilhas-label">Trilhas disponíveis</div>
+  <div class="trilha-grid">
+
+    <!--
+      ====================================================================
+      COMO ADICIONAR UMA NOVA TRILHA (faça isso toda semana/mês):
+      1. Suba o novo arquivo HTML nesta mesma pasta (ex: Trilha03_2027.html)
+         usando "Add file > Upload files" no GitHub.
+      2. Volte aqui, clique no lápis (editar) deste arquivo index.html.
+      3. Copie o bloco <a class="trilha-card">...</a> abaixo (de UMA trilha
+         já existente), cole logo acima deste comentário, e troque:
+         - o número (01, 02, 03...)
+         - o link (href) para o nome do novo arquivo
+         - a data, o título e o subtítulo
+      4. Clique em "Commit changes" (salvar). Pronto, a trilha nova já
+         aparece no site.
+      ====================================================================
+    -->
+
+    <a class="trilha-card" href="Trilha01_2027.html">
+      <div class="tc-num">01</div>
+      <div class="tc-body">
+        <div class="tc-date">01 a 03 de Janeiro</div>
+        <div class="tc-title">O Início de Tudo</div>
+        <div class="tc-subtitle">Marcos 1 · O ministério começa</div>
+      </div>
+      <div class="tc-arrow">→</div>
+    </a>
+
+    <a class="trilha-card" href="Trilha02_2027.html">
+      <div class="tc-num">02</div>
+      <div class="tc-body">
+        <div class="tc-date">04 a 10 de Janeiro</div>
+        <div class="tc-title">O Rei Chegou</div>
+        <div class="tc-subtitle">Marcos · Provérbios · Salmos</div>
+      </div>
+      <div class="tc-arrow">→</div>
+    </a>
+
+  </div>
+</main>
+
+<footer class="footer">Desafio Bíblia 365 · Edição 2027</footer>
+
+</body>
+</html>

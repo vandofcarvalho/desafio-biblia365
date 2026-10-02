@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Desafio Bíblia 365 — Trilha 02 · Janeiro 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{--gold:#B8922A;--gold-lt:#E8CFA0;--navy:#1A2540;--navy-lt:#2A3860;--brown:#2B1A0A;--brown-mid:#6B4B28;--brown-lt:#A07850;--cream:#FAF6EE;--parchment:#F2EAD8;--ink:#1C1108;--white:#FFFFFF;--border-gold:rgba(184,146,42,0.22);--border-soft:rgba(107,75,40,0.12);}
+body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--ink);}
+a{text-decoration:none;color:inherit;}
+
+/* CAPA */
+.cover{position:relative;width:100%;min-height:100vh;background:#080c18;overflow:hidden;display:flex;flex-direction:column;}
+.cover-scene{position:absolute;inset:0;width:100%;height:100%;}
+.cover-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,24,.05) 0%,rgba(8,12,24,0) 25%,rgba(8,12,24,.55) 65%,rgba(8,12,24,.97) 100%);pointer-events:none;}
+.cover-top{position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:1.75rem 2rem 0;}
+.cover-badge{display:flex;align-items:center;gap:.7rem;}
+.forbid{width:32px;height:32px;border:2.5px solid #e03030;border-radius:50%;position:relative;flex-shrink:0;}
+.forbid::after{content:"";position:absolute;top:50%;left:50%;width:30px;height:2.5px;background:#e03030;transform:translate(-50%,-50%) rotate(-45deg);border-radius:2px;}
+.badge-main{font-family:'Bebas Neue',sans-serif;font-size:.88rem;letter-spacing:.06em;color:#fff;display:block;}
+.badge-sub{font-size:.56rem;letter-spacing:.2em;color:rgba(255,255,255,.4);text-transform:uppercase;display:block;}
+.cover-atelie-logo{height:58px;width:auto;filter:drop-shadow(0 0 10px rgba(184,146,42,.35)) drop-shadow(0 2px 8px rgba(0,0,0,.5));}
+
+/* LOGO HERO — logo atrás, raios na frente */
+.cover-logo-hero{position:absolute;top:50%;left:50%;transform:translate(-50%,-58%);z-index:2;display:flex;align-items:center;justify-content:center;}
+.cover-logo-central{height:140px;width:140px;object-fit:cover;border-radius:50%;position:relative;z-index:1;opacity:.55;border:1.5px solid rgba(184,146,42,.3);box-shadow:0 0 20px rgba(255,210,80,.25),0 0 40px rgba(184,146,42,.12);}
+.cover-logo-rays{position:absolute;width:240px;height:240px;z-index:2;pointer-events:none;animation:pulse-glow 3s ease-in-out infinite;}
+@keyframes pulse-glow{0%,100%{opacity:.7;transform:scale(1);}50%{opacity:1;transform:scale(1.04);}}
+
+.cover-content{position:relative;z-index:15;padding:0 2rem 2.5rem;}
+.cover-trilha-tag{display:inline-block;background:rgba(184,146,42,.12);border:1px solid rgba(184,146,42,.35);border-radius:2rem;padding:.28rem .9rem;margin-bottom:.85rem;font-size:.64rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-lt);}
+.cover-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.2rem,8vw,3.8rem);letter-spacing:.04em;color:#fff;line-height:1;margin-bottom:.3rem;}
+.cover-title em{color:var(--gold-lt);font-style:normal;}
+.cover-subtitle{font-family:'Cormorant Garamond',serif;font-size:1rem;font-style:italic;color:rgba(255,255,255,.48);margin-bottom:1rem;}
+.cover-manifesto{font-family:'Cormorant Garamond',serif;font-size:.95rem;font-style:italic;color:var(--gold-lt);opacity:.82;margin-bottom:1.35rem;line-height:1.6;border-left:2px solid rgba(184,146,42,.4);padding-left:.85rem;}
+.cover-vando{display:inline-flex;align-items:center;background:#fff;border-radius:3px;overflow:hidden;margin-bottom:1.5rem;}
+.vando-com{padding:.3rem .7rem;font-size:.58rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:rgba(0,0,0,.38);border-right:1px solid rgba(0,0,0,.1);}
+.vando-name{padding:.3rem .85rem;font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.12em;color:var(--ink);}
+.cover-enter-link{display:inline-block;background:var(--gold);color:var(--brown);font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.25em;border-radius:3px;padding:.65rem 1.75rem;transition:opacity .2s;}
+.cover-enter-link:hover{opacity:.88;}
+
+/* MENU RÁPIDO — logo abaixo da capa */
+.quick-nav{background:var(--brown);padding:1.25rem 1.5rem 1.5rem;border-bottom:2px solid var(--gold);}
+.quick-nav-label{font-size:.58rem;font-weight:600;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:.85rem;text-align:center;}
+.quick-nav-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.6rem;max-width:700px;margin:0 auto;}
+.qn-btn{display:flex;flex-direction:column;background:rgba(184,146,42,.08);border:1px solid rgba(184,146,42,.25);border-radius:8px;padding:.65rem .85rem;transition:all .15s;}
+.qn-btn:hover,.qn-btn:active{background:rgba(184,146,42,.2);border-color:rgba(184,146,42,.5);}
+.qn-rest{opacity:.65;}
+.qn-day{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.12em;color:var(--gold-lt);line-height:1;}
+.qn-date{font-size:.6rem;font-weight:500;letter-spacing:.1em;color:var(--brown-lt);margin-bottom:.3rem;}
+.qn-title{font-size:.72rem;font-weight:300;color:rgba(232,207,160,.65);line-height:1.3;}
+
+/* NAV STICKY */
+.week-strip{background:var(--navy);padding:.9rem 2rem;display:flex;align-items:center;gap:1rem;border-bottom:2px solid var(--gold);}
+.week-icon{font-size:1.1rem;flex-shrink:0;}
+.week-label{font-size:.58rem;font-weight:600;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);margin-bottom:.15rem;}
+.week-title{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:600;color:var(--gold-lt);}
+.week-dates{font-size:.62rem;letter-spacing:.1em;color:rgba(255,255,255,.28);flex-shrink:0;margin-left:auto;}
+.abertura-wrap{max-width:700px;margin:0 auto;padding:2rem 1.5rem 0;}
+.abertura-card{background:var(--navy);border-radius:12px;padding:1.6rem;position:relative;overflow:hidden;}
+.abertura-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--navy-lt));}
+.abertura-eyebrow{font-size:.58rem;font-weight:600;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:.35rem;}
+.abertura-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--gold-lt);margin-bottom:.85rem;line-height:1.2;}
+.abertura-body{font-size:.9rem;line-height:1.82;color:rgba(232,207,160,.68);font-weight:300;}
+.abertura-body p+p{margin-top:.75rem;}
+.abertura-body strong{color:var(--gold-lt);font-weight:500;}
+.nav-principal{position:sticky;top:0;z-index:100;background:var(--brown);border-bottom:2px solid var(--gold);box-shadow:0 2px 16px rgba(0,0,0,.4);}
+.nav-inner{max-width:700px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none;}
+.nav-inner::-webkit-scrollbar{display:none;}
+.nav-link{flex:1;min-width:52px;display:flex;flex-direction:column;align-items:center;padding:.6rem .3rem;gap:1px;border-bottom:3px solid transparent;transition:all .15s;}
+.nav-link:hover,.nav-link:active{background:rgba(184,146,42,.12);border-bottom-color:rgba(184,146,42,.5);}
+.nl-lbl{font-size:.55rem;font-weight:600;letter-spacing:.12em;color:var(--brown-lt);text-transform:uppercase;}
+.nl-date{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.06em;color:var(--gold-lt);line-height:1;}
+
+/* DAY DIVIDER */
+.day-divider{background:var(--navy);padding:3rem 2rem 2.5rem;text-align:center;position:relative;overflow:hidden;border-top:3px solid var(--gold);margin-top:2.5rem;}
+.day-divider::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(184,146,42,.1) 0%,transparent 65%);pointer-events:none;}
+.dd-bg-num{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,15vw,7rem);letter-spacing:.1em;color:rgba(184,146,42,.08);line-height:1;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;}
+.dd-date{position:relative;z-index:1;font-size:.65rem;font-weight:600;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem;}
+.dd-title{position:relative;z-index:1;font-family:'Cormorant Garamond',serif;font-size:clamp(1.4rem,5vw,2rem);font-weight:600;color:var(--gold-lt);line-height:1.2;margin-bottom:.4rem;}
+.dd-ref{position:relative;z-index:1;font-size:.75rem;font-weight:300;letter-spacing:.1em;color:rgba(255,255,255,.35);margin-bottom:1.5rem;}
+.dd-btn{position:relative;z-index:1;display:inline-block;background:rgba(184,146,42,.15);border:1px solid rgba(184,146,42,.4);border-radius:2rem;padding:.4rem 1.25rem;font-size:.72rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-lt);transition:all .15s;}
+.dd-btn:hover,.dd-btn:active{background:rgba(184,146,42,.28);}
+.day-divider-rest{background:#0D1520;padding:2.5rem 2rem;text-align:center;position:relative;overflow:hidden;border-top:1px solid rgba(184,146,42,.2);margin-top:2.5rem;}
+.dd-rest-icon{font-size:2.5rem;margin-bottom:.75rem;}
+.dd-rest-date{font-size:.65rem;font-weight:600;letter-spacing:.35em;text-transform:uppercase;color:rgba(184,146,42,.6);margin-bottom:.4rem;}
+.dd-rest-title{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:rgba(232,207,160,.7);line-height:1.2;margin-bottom:.35rem;}
+.dd-rest-sub{font-family:'Cormorant Garamond',serif;font-size:.95rem;font-style:italic;color:rgba(255,255,255,.28);margin-bottom:1.25rem;}
+.dd-rest-verse{display:inline-block;font-family:'Cormorant Garamond',serif;font-size:.9rem;font-style:italic;color:rgba(232,207,160,.45);border-left:2px solid rgba(184,146,42,.25);padding-left:.85rem;text-align:left;max-width:320px;}
+
+/* CONTEÚDO */
+.day-content{max-width:700px;margin:0 auto;padding:2rem 1.5rem;}
+.section-block{margin-bottom:1.75rem;}
+.pilar-badge{display:inline-flex;align-items:center;border-radius:2rem;padding:.26rem .85rem;margin-bottom:.75rem;font-size:.6rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;border:1px solid currentColor;}
+.micro-label{font-size:.6rem;font-weight:600;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem;}
+.section-label{font-size:.6rem;font-weight:600;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem;}
+.hr-gold{height:1px;background:var(--border-gold);margin-bottom:.85rem;}
+.center{text-align:center;}
+.body-text{font-size:.95rem;line-height:1.88;color:var(--brown-mid);font-weight:300;margin-bottom:1.1rem;}
+.tema-strip{display:flex;border-radius:8px;overflow:hidden;border:1px solid var(--border-gold);margin-bottom:.85rem;}
+.tema-accent{width:4px;background:linear-gradient(180deg,var(--gold),var(--brown-lt));flex-shrink:0;}
+.tema-body{background:var(--parchment);padding:.85rem 1.1rem;flex:1;}
+.tema-ref{font-size:.78rem;color:var(--brown-lt);font-weight:500;letter-spacing:.06em;margin-bottom:.4rem;}
+.tema-title{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--brown);line-height:1.35;}
+.verse-card{background:var(--brown);border-radius:10px;padding:1.6rem;text-align:center;position:relative;overflow:hidden;}
+.verse-card::before{content:'“';font-family:'Cormorant Garamond',serif;font-size:9rem;color:rgba(184,146,42,.07);position:absolute;top:-1.5rem;left:.5rem;line-height:1;pointer-events:none;}
+.verse-text{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-style:italic;line-height:1.65;color:var(--gold-lt);margin-bottom:.55rem;position:relative;z-index:1;}
+.verse-ref{font-size:.7rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--brown-lt);}
+.citacao-card{display:flex;gap:.85rem;background:var(--white);border:1px solid var(--border-soft);border-radius:10px;padding:1.2rem;}
+.cit-mark{font-family:'Cormorant Garamond',serif;font-size:3.5rem;color:var(--gold);line-height:.72;flex-shrink:0;opacity:.4;}
+.cit-text{font-family:'Cormorant Garamond',serif;font-size:1rem;font-style:italic;line-height:1.65;color:var(--brown);margin-bottom:.4rem;}
+.cit-author{font-size:.67rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--brown-lt);}
+.conexao-card{background:var(--white);border:1px solid var(--border-gold);border-radius:10px;padding:1.35rem 1.35rem 1.35rem 1.6rem;position:relative;}
+.conexao-card::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:3px;background:#7A3A8A;border-radius:0 2px 2px 0;opacity:.5;}
+.conexao-text{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-style:italic;color:var(--brown);line-height:1.65;}
+.oracao-wrap{background:var(--white);border:1px solid var(--border-gold);border-radius:12px;overflow:hidden;margin-bottom:1rem;}
+.oracao-head{background:var(--brown);padding:.85rem 1.4rem;display:flex;align-items:center;justify-content:space-between;border-top:1.5px solid var(--gold);}
+.oracao-lbl{font-size:.59rem;font-weight:600;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);}
+.oracao-date{font-size:.68rem;color:var(--brown-lt);}
+.oracao-body{padding:1.4rem;position:relative;}
+.oracao-body::before{content:'“';font-family:'Cormorant Garamond',serif;font-size:9rem;color:var(--parchment);position:absolute;top:-1.5rem;left:.25rem;line-height:1;pointer-events:none;z-index:0;}
+.oracao-text{position:relative;z-index:1;font-family:'Cormorant Garamond',serif;font-size:1.06rem;line-height:1.88;color:var(--brown);font-style:italic;}
+.intencao-card{background:var(--brown);border-radius:10px;padding:1.25rem 1.35rem;display:flex;gap:1rem;align-items:flex-start;margin-bottom:1rem;}
+.int-icon{width:36px;height:36px;border:1px solid rgba(184,146,42,.4);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--gold);}
+.int-icon svg{width:16px;height:16px;}
+.int-text{font-family:'Cormorant Garamond',serif;font-size:1.02rem;font-style:italic;line-height:1.65;color:var(--gold-lt);}
+.ap-card{background:var(--parchment);border:1px solid var(--border-gold);border-radius:12px;overflow:hidden;}
+.ap-head{background:var(--gold);padding:.65rem 1.35rem;font-family:'Bebas Neue',sans-serif;font-size:1.05rem;letter-spacing:.2em;color:var(--brown);}
+.ap-body{padding:1.25rem 1.35rem;}
+.ap-intro{font-size:.82rem;font-weight:300;line-height:1.7;color:var(--brown-mid);margin-bottom:.9rem;font-style:italic;}
+.ap-items{display:flex;flex-direction:column;gap:.65rem;}
+.ap-item{display:flex;gap:.75rem;align-items:flex-start;}
+.ap-l{width:25px;height:25px;background:var(--brown);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Cormorant Garamond',serif;font-size:.82rem;font-weight:600;color:var(--gold-lt);margin-top:1px;}
+.ap-q{font-size:.9rem;line-height:1.7;color:var(--brown-mid);font-weight:300;padding-top:2px;}
+.contemp{background:var(--navy);border-radius:12px;padding:2.5rem 2rem;text-align:center;margin:1.5rem 0;}
+.contemp-line{width:50px;height:1px;background:var(--gold);opacity:.4;margin:0 auto .65rem;}
+.contemp-text{font-family:'Cormorant Garamond',serif;font-size:clamp(1.1rem,4vw,1.45rem);font-style:italic;color:var(--gold-lt);line-height:1.7;margin-bottom:1.25rem;}
+.contemp-nav{display:inline-block;font-size:.68rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:rgba(232,207,160,.45);border:1px solid rgba(184,146,42,.2);border-radius:2rem;padding:.3rem .9rem;}
+.contemp-nav:hover,.contemp-nav:active{color:var(--gold-lt);border-color:rgba(184,146,42,.5);}
+.encerramento{max-width:700px;margin:0 auto;padding:2rem 1.5rem 5rem;}
+.orientacao-card{background:var(--parchment);border:1px solid var(--border-soft);border-radius:10px;padding:1.2rem 1.3rem;display:flex;gap:.85rem;margin-bottom:1.4rem;}
+.orient-icon{font-size:1.2rem;flex-shrink:0;margin-top:2px;}
+.orient-label{font-size:.58rem;font-weight:600;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem;}
+.orient-text{font-size:.9rem;line-height:1.75;color:var(--brown-mid);font-weight:300;font-style:italic;}
+.orient-text strong{font-style:normal;font-weight:600;color:var(--brown);}
+.spoiler-card{background:var(--navy);border-radius:12px;overflow:hidden;border:1px solid rgba(184,146,42,.18);margin-bottom:1.5rem;}
+.spoiler-head{padding:.9rem 1.4rem;border-bottom:1px solid rgba(184,146,42,.13);display:flex;align-items:center;gap:.7rem;}
+.spoiler-hl{font-size:.58rem;font-weight:600;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);}
+.spoiler-body{padding:1.3rem 1.4rem;}
+.spoiler-next{font-size:.58rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:.55rem;}
+.spoiler-txt{font-size:.9rem;line-height:1.8;color:rgba(232,207,160,.62);font-weight:300;margin-bottom:.65rem;}
+.spoiler-tip{padding:.7rem 1rem;background:rgba(184,146,42,.08);border-radius:6px;font-size:.82rem;color:var(--gold-lt);font-style:italic;}
+.assinatura{background:var(--brown);border-radius:12px;padding:1.75rem;margin-bottom:1.4rem;position:relative;overflow:hidden;}
+.assinatura::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.assin-body{font-family:'Cormorant Garamond',serif;font-size:.97rem;font-style:italic;color:rgba(232,207,160,.7);line-height:1.85;margin-bottom:.9rem;}
+.assin-bold{font-family:'Cormorant Garamond',serif;font-size:1.02rem;font-weight:600;color:var(--gold-lt);line-height:1.7;margin-bottom:.6rem;}
+.assin-sinfonia{font-family:'Cormorant Garamond',serif;font-size:.97rem;font-style:italic;color:rgba(232,207,160,.7);margin-bottom:.6rem;}
+.assin-nome{font-family:'Bebas Neue',sans-serif;font-size:1.25rem;letter-spacing:.25em;color:var(--gold);text-align:right;}
+.proibido{background:var(--brown);border-radius:10px;padding:.95rem 1.4rem;display:flex;align-items:center;justify-content:center;gap:.75rem;margin-bottom:1.3rem;}
+.proibido-text{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:.2em;color:var(--gold-lt);}
+.hashtags{text-align:center;font-size:.73rem;color:var(--brown-lt);line-height:2;margin-bottom:1.3rem;}
+.hashtags strong{font-weight:600;color:var(--brown-mid);}
+.footer{text-align:center;padding-top:1.4rem;border-top:1px solid var(--border-gold);}
+.footer-orn{display:flex;align-items:center;justify-content:center;gap:.75rem;margin-bottom:.65rem;}
+.footer-line{width:38px;height:1px;background:var(--border-gold);}
+.footer-cross{font-size:.85rem;color:var(--gold);opacity:.5;}
+.footer-blessing{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-style:italic;color:var(--gold);margin-bottom:.28rem;}
+.footer-sub{font-size:.66rem;font-weight:300;letter-spacing:.15em;color:var(--brown-lt);}
+@media(max-width:480px){
+  .cover-top{padding:1rem 1.25rem 0;}
+  .cover-content{padding:0 1.25rem 2rem;}
+  .day-content{padding:1.5rem 1rem;}
+  .encerramento{padding:1.5rem 1rem 4rem;}
+  .abertura-wrap{padding:1.5rem 1rem 0;}
+  .quick-nav{padding:1rem;}
+  .quick-nav-grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));}
+}</style>
+</head>
+<body>
+
+<div class="cover">
+  <svg class="cover-scene" viewBox="0 0 800 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#080510"/><stop offset="35%" stop-color="#120818"/><stop offset="65%" stop-color="#1A1008"/><stop offset="100%" stop-color="#080604"/></linearGradient>
+    <radialGradient id="kinglight" cx="50%" cy="40%" r="52%"><stop offset="0%" stop-color="#FFD060" stop-opacity="0.42"/><stop offset="30%" stop-color="#C88020" stop-opacity="0.22"/><stop offset="100%" stop-color="#080510" stop-opacity="0"/></radialGradient>
+    <radialGradient id="crown" cx="50%" cy="40%" r="7%"><stop offset="0%" stop-color="#FFE880" stop-opacity="0.9"/><stop offset="50%" stop-color="#FFB830" stop-opacity="0.55"/><stop offset="100%" stop-color="#C88020" stop-opacity="0"/></radialGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1A1208"/><stop offset="100%" stop-color="#060402"/></linearGradient>
+  </defs>
+  <rect width="800" height="700" fill="url(#sky)"/>
+  <ellipse cx="400" cy="280" rx="400" ry="230" fill="url(#kinglight)"/>
+  <g opacity="0.09" fill="#FFD060">
+    <polygon points="400,280 388,0 396,0"/><polygon points="400,280 368,0 378,0"/>
+    <polygon points="400,280 340,0 352,0"/><polygon points="400,280 305,5 318,0"/>
+    <polygon points="400,280 412,0 422,0"/><polygon points="400,280 432,0 442,0"/>
+    <polygon points="400,280 460,0 448,0"/><polygon points="400,280 495,5 482,0"/>
+  </g>
+  <ellipse cx="400" cy="280" rx="80" ry="60" fill="url(#crown)" opacity="0.7"/>
+  <circle cx="400" cy="280" r="28" fill="#FFE080" opacity="0.5"/>
+  <circle cx="400" cy="280" r="15" fill="#FFF5B0" opacity="0.65"/>
+  <circle cx="400" cy="280" r="7" fill="#FFFFFF" opacity="0.7"/>
+  <path d="M0,380 Q200,362 400,368 Q600,374 800,360 L800,700 L0,700 Z" fill="url(#ground)" opacity="0.95"/>
+  <path d="M0,440 Q180,425 360,432 Q540,438 720,428 L800,432 L800,700 L0,700 Z" fill="#0E0A05" opacity="0.95"/>
+  <rect x="0" y="520" width="800" height="180" fill="#060402"/>
+  <circle cx="90" cy="55" r="1" fill="white" opacity="0.22"/>
+  <circle cx="575" cy="42" r=".9" fill="white" opacity="0.18"/>
+  <circle cx="685" cy="22" r=".8" fill="white" opacity="0.2"/>
+</svg>
+  <div class="cover-overlay"></div>
+  <div class="cover-top">
+    <div class="cover-badge">
+      <div class="forbid"></div>
+      <div>
+        <span class="badge-main">O FIM DA AUTOSSABOTAGEM ESPIRITUAL</span>
+        <span class="badge-sub">Desafio Bíblia 365 · Edição 2027</span>
+      </div>
+    </div>
+    <img class="cover-atelie-logo" src="assets/logo-atelie.jpg" alt="Ateliê da Mente"/>
+  </div>
+  <div class="cover-logo-hero">
+    <img class="cover-logo-central" src="assets/logo-central.webp" alt="Desafio Bíblia 365"/>
+    <svg class="cover-logo-rays" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="rayFade" cx="50%" cy="50%" r="50%">
+      <stop offset="30%" stop-color="#FFD060" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFD060" stop-opacity="0.18"/>
+      <stop offset="75%" stop-color="#FFD060" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#FFD060" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="160" cy="160" r="155" fill="url(#rayFade)"/>
+  <g transform="translate(160,160)" opacity="0.22" fill="#FFD060">
+    <polygon points="0,-155 -4,-100 4,-100"/>
+    <polygon points="0,-155 -4,-100 4,-100" transform="rotate(30)"/>
+    <polygon points="0,-155 -4,-100 4,-100" transform="rotate(60)"/>
+    <polygon points="0,-155 -4,-100 4,-100" transform="rotate(90)"/>
+    <polygon points="0,-155 -4,-100 4,-100" transform="rotate(120)"/>
+    <polygon points="0,-155 -4,-100 4,-100" transform="rotate(150)"/>
+    <polygon points="0,-155 -4,-100 4,-100" transform="rotate(180)"/>
+    <polygon points="0,-155 -4,-100 4,-100" transform="rotate(210)"/>
+    <polygon points="0,-155 -4,-100 4,-100" transform="rotate(240)"/>
+    <polygon points="0,-155 -4,-100 4,-100" transform="rotate(270)"/>
+    <polygon points="0,-155 -4,-100 4,-100" transform="rotate(300)"/>
+    <polygon points="0,-155 -4,-100 4,-100" transform="rotate(330)"/>
+  </g>
+</svg>
+  </div>
+  <div class="cover-content">
+    <div class="cover-trilha-tag">📍 Trilha 02 · 04 a 10 de Janeiro · 2027</div>
+    <h1 class="cover-title">O REI<br><em>CHEGOU</em></h1>
+    <p class="cover-subtitle">Marcos · Provérbios · Salmos · O reino em ação</p>
+    <p class="cover-manifesto">"O Desafio Bíblia 365 não é sobre velocidade.<br>É sobre direção."</p>
+    <div class="cover-vando"><span class="vando-com">Com</span><span class="vando-name">VANDO CARVALHO</span></div>
+    <a target="_self" href="#guia-inicio" class="cover-enter-link">ENTRAR NA TRILHA →</a>
+  </div>
+</div>
+
+<div id="guia-inicio">
+
+  <!-- MENU RÁPIDO -->
+  <div class="quick-nav">
+    <p class="quick-nav-label">↓ ESCOLHA O DIA DA SEMANA</p>
+    <div class="quick-nav-grid"><a target="_self" href="#dia-1" class="qn-btn"><span class="qn-day">SEG</span><span class="qn-date">04/JAN</span><span class="qn-title">Sabedoria que Chama e Rei qu...</span></a><a target="_self" href="#dia-2" class="qn-btn"><span class="qn-day">TER</span><span class="qn-date">05/JAN</span><span class="qn-title">O Homem Plantado e o Rei que...</span></a><a target="_self" href="#dia-3" class="qn-btn"><span class="qn-day">QUA</span><span class="qn-date">06/JAN</span><span class="qn-title">O Reino que Cresce em Silênc...</span></a><a target="_self" href="#dia-4" class="qn-btn"><span class="qn-day">QUI</span><span class="qn-date">07/JAN</span><span class="qn-title">A Busca que Vale e o Poder q...</span></a><a target="_self" href="#dia-5" class="qn-btn"><span class="qn-day">SEX</span><span class="qn-date">08/JAN</span><span class="qn-title">Enviados, Rejeitados e Multi...</span></a><a target="_self" href="#dia-sab" class="qn-btn qn-rest"><span class="qn-day">SÁB</span><span class="qn-date">09/JAN</span><span class="qn-title">Descanso · Revisão · Meditaç</span></a><a target="_self" href="#dia-dom" class="qn-btn qn-rest"><span class="qn-day">DOM</span><span class="qn-date">10/JAN</span><span class="qn-title">Descanso · Oração · Preparaç</span></a></div>
+  </div>
+
+  <div class="week-strip">
+    <span class="week-icon">✝️</span>
+    <div>
+      <div class="week-label">Trilha 02 · Novo Testamento + Sabedoria</div>
+      <div class="week-title">O Rei Chegou</div>
+    </div>
+    <div class="week-dates">04 a 10 · Jan 2027</div>
+  </div>
+
+  <div class="abertura-wrap">
+    <div class="abertura-card">
+      <p class="abertura-eyebrow">Abertura Oficial · Família 365</p>
+      <h2 class="abertura-title">O Rei não veio para ser servido. Veio para servir — e transformar tudo.</h2>
+      <div class="abertura-body"><p>Na Trilha 01 você entrou na jornada. Agora, na Trilha 02, você verá o Rei em ação. Marcos acelera — cada capítulo é uma cena cinematográfica de autoridade, compaixão e poder.</p>
+    <p>Esta semana também abrimos dois livros de sabedoria: <strong>Provérbios e Salmos</strong>. Enquanto Marcos mostra quem é o Rei, Provérbios nos ensina a viver como cidadãos do Seu reino — e os Salmos nos ensinam a falar com Ele.</p>
+    <p><strong>Três vozes, uma direção.</strong> Pegue o mapa. A trilha continua.</p></div>
+    </div>
+  </div>
+
+  <div class="nav-principal" id="nav-principal">
+    <div class="nav-inner"><a target="_self" href="#dia-1" class="nav-link"><span class="nl-lbl">SEG</span><span class="nl-date">04</span></a>
+<a target="_self" href="#dia-2" class="nav-link"><span class="nl-lbl">TER</span><span class="nl-date">05</span></a>
+<a target="_self" href="#dia-3" class="nav-link"><span class="nl-lbl">QUA</span><span class="nl-date">06</span></a>
+<a target="_self" href="#dia-4" class="nav-link"><span class="nl-lbl">QUI</span><span class="nl-date">07</span></a>
+<a target="_self" href="#dia-5" class="nav-link"><span class="nl-lbl">SEX</span><span class="nl-date">08</span></a>
+<a target="_self" href="#dia-sab" class="nav-link"><span class="nl-lbl">SÁB</span><span class="nl-date">09</span></a>
+<a target="_self" href="#dia-dom" class="nav-link"><span class="nl-lbl">DOM</span><span class="nl-date">10</span></a>
+<a target="_self" href="#encerramento" class="nav-link"><span class="nl-lbl">FIM</span><span class="nl-date" style="font-size:.6rem;">TRILHA</span></a></div>
+  </div>
+
+  
+
+<div class="day-divider" id="dia-1">
+  <div class="dd-bg-num">DIA 1</div>
+  <div class="dd-date">04/JAN · Segunda-feira</div>
+  <div class="dd-title">Sabedoria que Chama e Rei que Perdoa</div>
+  <div class="dd-ref">📖 Provérbios 1 · ✝️ Marcos 2</div>
+  <a target="_self" href="#conteudo-1" class="dd-btn">Ler o dia →</a>
+</div>
+<div class="day-content" id="conteudo-1">
+  <div class="section-block">
+    <span class="pilar-badge" style="color:#1A4A8A;background:#E8EEF8;border-color:#1A4A8A;">L — LER</span>
+    <div class="tema-strip"><div class="tema-accent"></div><div class="tema-body">
+      <p class="tema-ref">📖 Provérbios 1 · ✝️ Marcos 2</p>
+      <p class="micro-label" style="margin-top:6px;">A DIREÇÃO DE HOJE</p>
+      <p class="tema-title">Sabedoria que Chama e Rei que Perdoa</p>
+    </div></div>
+    <div class="verse-card">
+      <p class="micro-label center">VERSÍCULO-CHAVE</p>
+      <p class="verse-text">"O temor do Senhor é o princípio da sabedoria."</p>
+      <p class="verse-ref">Provérbios 1:7</p>
+    </div>
+  </div>
+  <div class="section-block">
+    <span class="pilar-badge" style="color:#2A6B3A;background:#E8F2EA;border-color:#2A6B3A;">M — MEDITAR</span>
+    <p class="section-label">APRENDIZADO</p>
+    <div class="hr-gold"></div>
+    <p class="body-text">Provérbios 1 abre com um convite urgente: a sabedoria clama nas ruas, nas praças, nos lugares de maior movimento. Ela não se esconde — ela chama. E em Marcos 2, vemos o próprio Rei da sabedoria agir: Jesus perdoa um paralítico antes de curá-lo, come com pecadores e questiona os fariseus. <b>A sabedoria divina sempre surpreende quem espera religião e encontra graça.</b> Hoje, deixe que a sabedoria de Deus interrompa seus planos.</p>
+    <div class="citacao-card"><div class="cit-mark">&ldquo;</div><div>
+      <p class="cit-text">A sabedoria começa onde o orgulho termina.</p><p class="cit-author">C.S. Lewis</p>
+    </div></div>
+  </div>
+  <div class="section-block">
+    <span class="pilar-badge" style="color:#7A3A8A;background:#F2E8F5;border-color:#7A3A8A;">C — COMPREENDER</span>
+    <div class="conexao-card">
+      <p class="micro-label" style="color:#7A3A8A;margin-bottom:.4rem;">A CONEXÃO DE HOJE</p>
+      <p class="conexao-text">Provérbios diz que a sabedoria clama — mas poucos ouvem. Marcos mostra Jesus sendo criticado por perdoar. Em que área da sua vida você está resistindo à sabedoria de Deus porque ela não parece com o que você esperava?</p>
+    </div>
+  </div>
+  <div class="section-block">
+    <span class="pilar-badge" style="color:#8A3A1A;background:#F5EDE8;border-color:#8A3A1A;">P — PRATICAR</span>
+    <div class="oracao-wrap">
+      <div class="oracao-head"><span class="oracao-lbl">🙏 MOMENTO DE ORAÇÃO</span><span class="oracao-date">04/JAN</span></div>
+      <div class="oracao-body"><p class="oracao-text">Senhor,
+
+Abre meus ouvidos para ouvir a Tua sabedoria onde quer que ela fale.
+
+Como o paralítico carregado pelos amigos, há partes de mim que precisam ser trazidas diante de Ti — não só curadas, mas perdoadas.
+
+Que eu não questione em silêncio. Que eu me levante, pegue o leito e caminhe.
+
+Em nome de Jesus, Amém!</p></div>
+    </div>
+    <div class="intencao-card">
+      <div class="int-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div><p class="micro-label">INTENÇÃO DO DIA</p><p class="int-text">Hoje identifico uma área onde tenho buscado conselho humano antes do divino — e inverto essa ordem.</p></div>
+    </div>
+    <div class="ap-card">
+      <div class="ap-head">APLICAÇÃO PESSOAL</div>
+      <div class="ap-body">
+        <p class="ap-intro">Antes de iniciar sua leitura diária, ore a Deus e peça ao Espírito Santo que abra sua mente. Depois, reflita:</p>
+        <div class="ap-items">
+          <div class="ap-item"><div class="ap-l">a</div><p class="ap-q"><b>O que Deus está me ensinando</b> através desta passagem hoje?</p></div>
+          <div class="ap-item"><div class="ap-l">b</div><p class="ap-q">Com base no que li, <b>quais motivos tenho para agradecer a Deus</b>?</p></div>
+          <div class="ap-item"><div class="ap-l">c</div><p class="ap-q">Pensando no texto, <b>quais erros preciso confessar</b> para Deus?</p></div>
+          <div class="ap-item"><div class="ap-l">d</div><p class="ap-q"><b>Quais pedidos devo fazer a Deus</b> em oração a partir desta leitura?</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="contemp">
+    <div class="contemp-line"></div>
+    <p class="contemp-text">"Continue caminhando.<br>Deus vai na frente."</p>
+    <div class="contemp-line"></div>
+    <a target="_self" href="#nav-principal" class="contemp-nav">↑ Voltar ao menu dos dias</a>
+  </div>
+</div>
+<div class="day-divider" id="dia-2">
+  <div class="dd-bg-num">DIA 2</div>
+  <div class="dd-date">05/JAN · Terça-feira</div>
+  <div class="dd-title">O Homem Plantado e o Rei que Escolhe</div>
+  <div class="dd-ref">📖 Salmo 1 · ✝️ Marcos 3</div>
+  <a target="_self" href="#conteudo-2" class="dd-btn">Ler o dia →</a>
+</div>
+<div class="day-content" id="conteudo-2">
+  <div class="section-block">
+    <span class="pilar-badge" style="color:#1A4A8A;background:#E8EEF8;border-color:#1A4A8A;">L — LER</span>
+    <div class="tema-strip"><div class="tema-accent"></div><div class="tema-body">
+      <p class="tema-ref">📖 Salmo 1 · ✝️ Marcos 3</p>
+      <p class="micro-label" style="margin-top:6px;">A DIREÇÃO DE HOJE</p>
+      <p class="tema-title">O Homem Plantado e o Rei que Escolhe</p>
+    </div></div>
+    <div class="verse-card">
+      <p class="micro-label center">VERSÍCULO-CHAVE</p>
+      <p class="verse-text">"Ele será como árvore plantada junto a correntes de águas."</p>
+      <p class="verse-ref">Salmo 1:3</p>
+    </div>
+  </div>
+  <div class="section-block">
+    <span class="pilar-badge" style="color:#2A6B3A;background:#E8F2EA;border-color:#2A6B3A;">M — MEDITAR</span>
+    <p class="section-label">APRENDIZADO</p>
+    <div class="hr-gold"></div>
+    <p class="body-text">O Salmo 1 apresenta dois caminhos: o do justo, plantado e frutífero, e o do ímpio, como palha levada pelo vento. Não há meio-termo. Em Marcos 3, Jesus escolhe os doze discípulos — homens comuns, plantados em propósito extraordinário. <b>Ser plantado não significa ser imóvel — significa ter raízes profundas que sustentam fruto abundante.</b></p>
+    <div class="citacao-card"><div class="cit-mark">&ldquo;</div><div>
+      <p class="cit-text">Raízes profundas não temem tempestades.</p><p class="cit-author">J.R.R. Tolkien</p>
+    </div></div>
+  </div>
+  <div class="section-block">
+    <span class="pilar-badge" style="color:#7A3A8A;background:#F2E8F5;border-color:#7A3A8A;">C — COMPREENDER</span>
+    <div class="conexao-card">
+      <p class="micro-label" style="color:#7A3A8A;margin-bottom:.4rem;">A CONEXÃO DE HOJE</p>
+      <p class="conexao-text">O Salmo 1 diz que o justo medita na lei do Senhor de dia e de noite — não por obrigação, mas por deleite. Sua leitura hoje é deleite ou obrigação? Como mudar isso?</p>
+    </div>
+  </div>
+  <div class="section-block">
+    <span class="pilar-badge" style="color:#8A3A1A;background:#F5EDE8;border-color:#8A3A1A;">P — PRATICAR</span>
+    <div class="oracao-wrap">
+      <div class="oracao-head"><span class="oracao-lbl">🙏 MOMENTO DE ORAÇÃO</span><span class="oracao-date">05/JAN</span></div>
+      <div class="oracao-body"><p class="oracao-text">Pai,
+
+Quero ser como a árvore plantada — não movida por cada vento de opinião, de medo, de pressão.
+
+Assim como chamaste os doze pelo nome, me chamas hoje. Não porque sou perfeito, mas porque tens um propósito.
+
+Que minha meditação na Tua Palavra seja deleite, não obrigação.
+
+Em nome de Jesus, Amém!</p></div>
+    </div>
+    <div class="intencao-card">
+      <div class="int-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div><p class="micro-label">INTENÇÃO DO DIA</p><p class="int-text">Hoje medito em um versículo do Salmo 1 por pelo menos 5 minutos — sem pressa, sem meta. Apenas presença.</p></div>
+    </div>
+    <div class="ap-card">
+      <div class="ap-head">APLICAÇÃO PESSOAL</div>
+      <div class="ap-body">
+        <p class="ap-intro">Antes de iniciar sua leitura diária, ore a Deus e peça ao Espírito Santo que abra sua mente. Depois, reflita:</p>
+        <div class="ap-items">
+          <div class="ap-item"><div class="ap-l">a</div><p class="ap-q"><b>O que Deus está me ensinando</b> através desta passagem hoje?</p></div>
+          <div class="ap-item"><div class="ap-l">b</div><p class="ap-q">Com base no que li, <b>quais motivos tenho para agradecer a Deus</b>?</p></div>
+          <div class="ap-item"><div class="ap-l">c</div><p class="ap-q">Pensando no texto, <b>quais erros preciso confessar</b> para Deus?</p></div>
+          <div class="ap-item"><div class="ap-l">d</div><p class="ap-q"><b>Quais pedidos devo fazer a Deus</b> em oração a partir desta leitura?</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="contemp">
+    <div class="contemp-line"></div>
+    <p class="contemp-text">"Continue caminhando.<br>Deus vai na frente."</p>
+    <div class="contemp-line"></div>
+    <a target="_self" href="#nav-principal" class="contemp-nav">↑ Voltar ao menu dos dias</a>
+  </div>
+</div>
+<div class="day-divider" id="dia-3">
+  <div class="dd-bg-num">DIA 3</div>
+  <div class="dd-date">06/JAN · Quarta-feira</div>
+  <div class="dd-title">O Reino que Cresce em Silêncio</div>
+  <div class="dd-ref">✝️ Marcos 4</div>
+  <a target="_self" href="#conteudo-3" class="dd-btn">Ler o dia →</a>
+</div>
+<div class="day-content" id="conteudo-3">
+  <div class="section-block">
+    <span class="pilar-badge" style="color:#1A4A8A;background:#E8EEF8;border-color:#1A4A8A;">L — LER</span>
+    <div class="tema-strip"><div class="tema-accent"></div><div class="tema-body">
+      <p class="tema-ref">✝️ Marcos 4</p>
+      <p class="micro-label" style="margin-top:6px;">A DIREÇÃO DE HOJE</p>
+      <p class="tema-title">O Reino que Cresce em Silêncio</p>
+    </div></div>
+    <div class="verse-card">
+      <p class="micro-label center">VERSÍCULO-CHAVE</p>
+      <p class="verse-text">"O reino de Deus é como um homem que lança semente na terra."</p>
+      <p class="verse-ref">Marcos 4:26</p>
+    </div>
+  </div>
+  <div class="section-block">
+    <span class="pilar-badge" style="color:#2A6B3A;background:#E8F2EA;border-color:#2A6B3A;">M — MEDITAR</span>
+    <p class="section-label">APRENDIZADO</p>
+    <div class="hr-gold"></div>
+    <p class="body-text">Marcos 4 é o capítulo das parábolas. Jesus não explica o reino com poder — ele planta histórias. A semente, o lampadeiro, o grão de mostarda. <b>O reino de Deus cresce de forma invisível, inevitável e imparável.</b> E no final, Jesus dorme numa tempestade e acorda para repreendê-la. Quem dorme em meio à tempestade senão quem sabe quem controla o vento?</p>
+    <div class="citacao-card"><div class="cit-mark">&ldquo;</div><div>
+      <p class="cit-text">Deus trabalha no silêncio. Você não consegue ouvir raízes crescendo.</p><p class="cit-author">Henri Nouwen</p>
+    </div></div>
+  </div>
+  <div class="section-block">
+    <span class="pilar-badge" style="color:#7A3A8A;background:#F2E8F5;border-color:#7A3A8A;">C — COMPREENDER</span>
+    <div class="conexao-card">
+      <p class="micro-label" style="color:#7A3A8A;margin-bottom:.4rem;">A CONEXÃO DE HOJE</p>
+      <p class="conexao-text">A semente cresce enquanto o agricultor dorme. Há algo na sua vida que você precisa confiar ao processo de Deus — parar de forçar e deixar crescer no tempo Dele?</p>
+    </div>
+  </div>
+  <div class="section-block">
+    <span class="pilar-badge" style="color:#8A3A1A;background:#F5EDE8;border-color:#8A3A1A;">P — PRATICAR</span>
+    <div class="oracao-wrap">
+      <div class="oracao-head"><span class="oracao-lbl">🙏 MOMENTO DE ORAÇÃO</span><span class="oracao-date">06/JAN</span></div>
+      <div class="oracao-body"><p class="oracao-text">Senhor,
+
+Me ensina a confiar no crescimento invisível. A acreditar que Tu estás trabalhando mesmo quando não consigo ver nada acontecer.
+
+Que eu não seja o terreno pedregoso. Que eu seja a boa terra — profunda, receptiva, frutífera.
+
+E quando as tempestades vierem, que minha fé lembre que Tu estás no barco.
+
+Em nome de Jesus, Amém!</p></div>
+    </div>
+    <div class="intencao-card">
+      <div class="int-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div><p class="micro-label">INTENÇÃO DO DIA</p><p class="int-text">Hoje identifico uma semente que plantei e agradeço a Deus pelo crescimento que ainda não vejo.</p></div>
+    </div>
+    <div class="ap-card">
+      <div class="ap-head">APLICAÇÃO PESSOAL</div>
+      <div class="ap-body">
+        <p class="ap-intro">Antes de iniciar sua leitura diária, ore a Deus e peça ao Espírito Santo que abra sua mente. Depois, reflita:</p>
+        <div class="ap-items">
+          <div class="ap-item"><div class="ap-l">a</div><p class="ap-q"><b>O que Deus está me ensinando</b> através desta passagem hoje?</p></div>
+          <div class="ap-item"><div class="ap-l">b</div><p class="ap-q">Com base no que li, <b>quais motivos tenho para agradecer a Deus</b>?</p></div>
+          <div class="ap-item"><div class="ap-l">c</div><p class="ap-q">Pensando no texto, <b>quais erros preciso confessar</b> para Deus?</p></div>
+          <div class="ap-item"><div class="ap-l">d</div><p class="ap-q"><b>Quais pedidos devo fazer a Deus</b> em oração a partir desta leitura?</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="contemp">
+    <div class="contemp-line"></div>
+    <p class="contemp-text">"Continue caminhando.<br>Deus vai na frente."</p>
+    <div class="contemp-line"></div>
+    <a target="_self" href="#nav-principal" class="contemp-nav">↑ Voltar ao menu dos dias</a>
+  </div>
+</div>
+<div class="day-divider" id="dia-4">
+  <div class="dd-bg-num">DIA 4</div>
+  <div class="dd-date">07/JAN · Quinta-feira</div>
+  <div class="dd-title">A Busca que Vale e o Poder que Liberta</div>
+  <div class="dd-ref">📖 Provérbios 2 · ✝️ Marcos 5</div>
+  <a target="_self" href="#conteudo-4" class="dd-btn">Ler o dia →</a>
+</div>
+<div class="day-content" id="conteudo-4">
+  <div class="section-block">
+    <span class="pilar-badge" style="color:#1A4A8A;background:#E8EEF8;border-color:#1A4A8A;">L — LER</span>
+    <div class="tema-strip"><div class="tema-accent"></div><div class="tema-body">
+      <p class="tema-ref">📖 Provérbios 2 · ✝️ Marcos 5</p>
+      <p class="micro-label" style="margin-top:6px;">A DIREÇÃO DE HOJE</p>
+      <p class="tema-title">A Busca que Vale e o Poder que Liberta</p>
+    </div></div>
+    <div class="verse-card">
+      <p class="micro-label center">VERSÍCULO-CHAVE</p>
+      <p class="verse-text">"Se clamares por inteligência... então entenderás o temor do Senhor."</p>
+      <p class="verse-ref">Provérbios 2:3-5</p>
+    </div>
+  </div>
+  <div class="section-block">
+    <span class="pilar-badge" style="color:#2A6B3A;background:#E8F2EA;border-color:#2A6B3A;">M — MEDITAR</span>
+    <p class="section-label">APRENDIZADO</p>
+    <div class="hr-gold"></div>
+    <p class="body-text">Provérbios 2 descreve a busca pela sabedoria como quem procura prata escondida — com esforço, intenção e perseverança. Em Marcos 5, vemos três buscas desesperadas: o endemoninhado de Gadara, a filha de Jairo e a mulher com hemorragia. <b>Todos chegaram a Jesus de formas diferentes — mas todos encontraram libertação.</b></p>
+    <div class="citacao-card"><div class="cit-mark">&ldquo;</div><div>
+      <p class="cit-text">Aquele que busca a Deus com todo o coração sempre O encontra.</p><p class="cit-author">Blaise Pascal</p>
+    </div></div>
+  </div>
+  <div class="section-block">
+    <span class="pilar-badge" style="color:#7A3A8A;background:#F2E8F5;border-color:#7A3A8A;">C — COMPREENDER</span>
+    <div class="conexao-card">
+      <p class="micro-label" style="color:#7A3A8A;margin-bottom:.4rem;">A CONEXÃO DE HOJE</p>
+      <p class="conexao-text">A mulher com hemorragia tocou apenas a beira da veste de Jesus — e foi curada. Há algo em você que precisa apenas tocar Ele, sem ter tudo resolvido. O que é isso?</p>
+    </div>
+  </div>
+  <div class="section-block">
+    <span class="pilar-badge" style="color:#8A3A1A;background:#F5EDE8;border-color:#8A3A1A;">P — PRATICAR</span>
+    <div class="oracao-wrap">
+      <div class="oracao-head"><span class="oracao-lbl">🙏 MOMENTO DE ORAÇÃO</span><span class="oracao-date">07/JAN</span></div>
+      <div class="oracao-body"><p class="oracao-text">Senhor,
+
+Como a mulher que lutou para chegar até Ti em meio à multidão, às vezes minha vida está lotada demais para Te alcançar.
+
+Hoje quero ser intencional. Buscar a Tua sabedoria como prata escondida.
+
+Toca aquilo que em mim sangra há muito tempo.
+
+Em nome de Jesus, Amém!</p></div>
+    </div>
+    <div class="intencao-card">
+      <div class="int-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div><p class="micro-label">INTENÇÃO DO DIA</p><p class="int-text">Hoje busco ativamente uma resposta de Deus para algo que tenho carregado sozinho.</p></div>
+    </div>
+    <div class="ap-card">
+      <div class="ap-head">APLICAÇÃO PESSOAL</div>
+      <div class="ap-body">
+        <p class="ap-intro">Antes de iniciar sua leitura diária, ore a Deus e peça ao Espírito Santo que abra sua mente. Depois, reflita:</p>
+        <div class="ap-items">
+          <div class="ap-item"><div class="ap-l">a</div><p class="ap-q"><b>O que Deus está me ensinando</b> através desta passagem hoje?</p></div>
+          <div class="ap-item"><div class="ap-l">b</div><p class="ap-q">Com base no que li, <b>quais motivos tenho para agradecer a Deus</b>?</p></div>
+          <div class="ap-item"><div class="ap-l">c</div><p class="ap-q">Pensando no texto, <b>quais erros preciso confessar</b> para Deus?</p></div>
+          <div class="ap-item"><div class="ap-l">d</div><p class="ap-q"><b>Quais pedidos devo fazer a Deus</b> em oração a partir desta leitura?</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="contemp">
+    <div class="contemp-line"></div>
+    <p class="contemp-text">"Continue caminhando.<br>Deus vai na frente."</p>
+    <div class="contemp-line"></div>
+    <a target="_self" href="#nav-principal" class="contemp-nav">↑ Voltar ao menu dos dias</a>
+  </div>
+</div>
+<div class="day-divider" id="dia-5">
+  <div class="dd-bg-num">DIA 5</div>
+  <div class="dd-date">08/JAN · Sexta-feira</div>
+  <div class="dd-title">Enviados, Rejeitados e Multiplicados</div>
+  <div class="dd-ref">✝️ Marcos 6</div>
+  <a target="_self" href="#conteudo-5" class="dd-btn">Ler o dia →</a>
+</div>
+<div class="day-content" id="conteudo-5">
+  <div class="section-block">
+    <span class="pilar-badge" style="color:#1A4A8A;background:#E8EEF8;border-color:#1A4A8A;">L — LER</span>
+    <div class="tema-strip"><div class="tema-accent"></div><div class="tema-body">
+      <p class="tema-ref">✝️ Marcos 6</p>
+      <p class="micro-label" style="margin-top:6px;">A DIREÇÃO DE HOJE</p>
+      <p class="tema-title">Enviados, Rejeitados e Multiplicados</p>
+    </div></div>
+    <div class="verse-card">
+      <p class="micro-label center">VERSÍCULO-CHAVE</p>
+      <p class="verse-text">"E saindo, pregavam que os homens se arrependessem."</p>
+      <p class="verse-ref">Marcos 6:12</p>
+    </div>
+  </div>
+  <div class="section-block">
+    <span class="pilar-badge" style="color:#2A6B3A;background:#E8F2EA;border-color:#2A6B3A;">M — MEDITAR</span>
+    <p class="section-label">APRENDIZADO</p>
+    <div class="hr-gold"></div>
+    <p class="body-text">Marcos 6 é denso: Jesus é rejeitado em Nazaré, envia os doze de dois em dois, Herodes decapita João Batista, cinco mil são alimentados com cinco pães e dois peixes, e Jesus caminha sobre as águas. <b>Em um único capítulo: rejeição, missão, martírio, milagre e manifestação.</b> A vida com Jesus não é linear — é intensa.</p>
+    <div class="citacao-card"><div class="cit-mark">&ldquo;</div><div>
+      <p class="cit-text">Você não precisa de mais recursos. Precisa colocar nas mãos de Jesus o que já tem.</p><p class="cit-author">John Piper</p>
+    </div></div>
+  </div>
+  <div class="section-block">
+    <span class="pilar-badge" style="color:#7A3A8A;background:#F2E8F5;border-color:#7A3A8A;">C — COMPREENDER</span>
+    <div class="conexao-card">
+      <p class="micro-label" style="color:#7A3A8A;margin-bottom:.4rem;">A CONEXÃO DE HOJE</p>
+      <p class="conexao-text">Os discípulos disseram "temos apenas cinco pães e dois peixes." Jesus disse: "trazei-os aqui." Que recurso pequeno você está segurando porque acha insuficiente?</p>
+    </div>
+  </div>
+  <div class="section-block">
+    <span class="pilar-badge" style="color:#8A3A1A;background:#F5EDE8;border-color:#8A3A1A;">P — PRATICAR</span>
+    <div class="oracao-wrap">
+      <div class="oracao-head"><span class="oracao-lbl">🙏 MOMENTO DE ORAÇÃO</span><span class="oracao-date">08/JAN</span></div>
+      <div class="oracao-body"><p class="oracao-text">Senhor,
+
+Não me deixes paralisar diante do que não tenho. Que eu traga o que tenho — mesmo que pareça pouco — e confie na Tua multiplicação.
+
+Os doze foram sem bolsa, sem pão reserva. E pregaram. E funcionou.
+
+Sou enviado também. Ajuda-me a ir.
+
+Em nome de Jesus, Amém!</p></div>
+    </div>
+    <div class="intencao-card">
+      <div class="int-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div><p class="micro-label">INTENÇÃO DO DIA</p><p class="int-text">Hoje coloco algo pequeno — um talento, tempo ou recurso — conscientemente nas mãos de Deus para que Ele multiplique.</p></div>
+    </div>
+    <div class="ap-card">
+      <div class="ap-head">APLICAÇÃO PESSOAL</div>
+      <div class="ap-body">
+        <p class="ap-intro">Antes de iniciar sua leitura diária, ore a Deus e peça ao Espírito Santo que abra sua mente. Depois, reflita:</p>
+        <div class="ap-items">
+          <div class="ap-item"><div class="ap-l">a</div><p class="ap-q"><b>O que Deus está me ensinando</b> através desta passagem hoje?</p></div>
+          <div class="ap-item"><div class="ap-l">b</div><p class="ap-q">Com base no que li, <b>quais motivos tenho para agradecer a Deus</b>?</p></div>
+          <div class="ap-item"><div class="ap-l">c</div><p class="ap-q">Pensando no texto, <b>quais erros preciso confessar</b> para Deus?</p></div>
+          <div class="ap-item"><div class="ap-l">d</div><p class="ap-q"><b>Quais pedidos devo fazer a Deus</b> em oração a partir desta leitura?</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="contemp">
+    <div class="contemp-line"></div>
+    <p class="contemp-text">"Continue caminhando.<br>Deus vai na frente."</p>
+    <div class="contemp-line"></div>
+    <a target="_self" href="#nav-principal" class="contemp-nav">↑ Voltar ao menu dos dias</a>
+  </div>
+</div>
+<div class="day-divider-rest" id="dia-sab">
+  <div class="dd-rest-icon">🌿</div>
+  <div class="dd-rest-date">09/JAN · Sábado</div>
+  <div class="dd-rest-title">Descanso · Revisão · Meditação</div>
+  <div class="dd-rest-sub">Hoje a trilha descansa. A alma avança.</div>
+  <div class="dd-rest-verse">"Vinde a mim, todos os que estais cansados e oprimidos,<br>e eu vos aliviarei."<br><span style="font-size:.75rem;opacity:.6;">Mateus 11:28</span></div>
+</div>
+<div class="day-content">
+  <div class="contemp">
+    <div class="contemp-line"></div>
+    <p class="contemp-text" style="font-size:1.05rem;">Revise os 5 dias da semana.<br>Qual versículo ficou com você?<br>Qual dia tocou mais fundo?<br>Pare. Processe. Deixe entrar.</p>
+    <div class="contemp-line"></div>
+    <a target="_self" href="#nav-principal" class="contemp-nav">↑ Voltar ao menu</a>
+  </div>
+</div>
+<div class="day-divider-rest" id="dia-dom">
+  <div class="dd-rest-icon">🌅</div>
+  <div class="dd-rest-date">10/JAN · Domingo</div>
+  <div class="dd-rest-title">Descanso · Oração · Preparação</div>
+  <div class="dd-rest-sub">Prepare seu coração para a próxima trilha.</div>
+  <div class="dd-rest-verse">"Este é o dia que o Senhor fez;<br>alegremo-nos e nos regozijemos nele."<br><span style="font-size:.75rem;opacity:.6;">Salmos 118:24</span></div>
+</div>
+<div class="day-content">
+  <div class="contemp">
+    <div class="contemp-line"></div>
+    <p class="contemp-text" style="font-size:1.05rem;">Ore pela semana que se abre.<br>Entregue os dias ao Senhor<br>antes que eles comecem.<br>A trilha continua segunda-feira.</p>
+    <div class="contemp-line"></div>
+    <a target="_self" href="#nav-principal" class="contemp-nav">↑ Voltar ao menu</a>
+  </div>
+</div>
+  <div class="encerramento" id="encerramento">
+    <div class="orientacao-card">
+      <div class="orient-icon">🧭</div>
+      <div>
+        <p class="orient-label">Orientação do Mestre</p>
+        <p class="orient-text">Esta semana você leu três tipos de literatura bíblica ao mesmo tempo — narrativa, sabedoria e poesia. Cada um fala de um jeito diferente ao mesmo coração. <strong>Deixe cada texto chegar do jeito que veio. Siga o mapa.</strong></p>
+      </div>
+    </div>
+    <div class="spoiler-card">
+      <div class="spoiler-head"><span>💡</span><span class="spoiler-hl">Momento Spoiler — O Que Vem na Próxima Trilha</span></div>
+      <div class="spoiler-body">
+        <p class="spoiler-next">Trilha 03 · 11 a 17 de Janeiro</p>
+        <p class="spoiler-txt">Na próxima semana continuamos em <strong style="color:var(--gold-lt);">Marcos 7 a 10</strong> — a transfiguração, os ensinamentos sobre humildade, o jovem rico e o caminho para Jerusalém.</p>
+        <p class="spoiler-txt">Também avançamos em Provérbios e Salmos. A jornada aprofunda. O Rei continua avançando — e você também.</p>
+        <div class="spoiler-tip">"Você não está apenas lendo a Bíblia. Está atravessando uma jornada."</div>
+      </div>
+    </div>
+    <div class="assinatura">
+      <p class="assin-body">Não corra. O Ateliê da Mente é sobre direção, não velocidade. Se encontrar um versículo que mexeu com você, pare e processe. É assim que a renovação acontece.</p>
+      <p class="assin-bold">A minha postura não muda. O compromisso com a Verdade não muda. A trilha continua. Estou com você em cada quilômetro.</p>
+      <p class="assin-sinfonia">Junte-se a mim na Sinfonia da Vida.</p>
+      <p class="assin-nome">— Vando Carvalho</p>
+    </div>
+    <div class="proibido"><span>🚩</span><span class="proibido-text">É PROIBIDO DESISTIR!</span><span>🚩</span></div>
+    <div class="hashtags"><strong>Dica Extra:</strong> Ao postar sua leitura do dia, use as hashtags:<br>#AtelieDaMente &nbsp;·&nbsp; #VANDOCarvalho &nbsp;·&nbsp; #DiretoAoPonto &nbsp;·&nbsp; #DesafioBiblia365</div>
+    <div class="footer">
+      <div class="footer-orn"><div class="footer-line"></div><span class="footer-cross">✦</span><div class="footer-line"></div></div>
+      <p class="footer-blessing">Deus te abençoe hoje e sempre!</p>
+      <p class="footer-sub">Desafio Bíblia 365 · Família 365 · Com Vando Carvalho</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>
